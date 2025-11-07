@@ -1,0 +1,26 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  email: String!
+  password: String!
+  code: String
+  isVerified: Boolean!
+}
+
+type AuthResponse {
+  token: String!
+  user: User!
+}
+
+type Query {
+  me: User!
+}
+
+type Mutation {
+  register(email: String!, password: String!): String!
+  verifyCode(email: String!, code: String!): String!
+  forgotPassword(email: String!): String!
+  login(email: String!, password: String!): AuthResponse!
+}
